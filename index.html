@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>资料索引与信息整理 · 雷速</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f5f9fb;
+            color: #1f2b37;
+            line-height: 1.65;
+            padding: 1.5rem 1rem 3rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+
+        /* 主视觉区域 — 用高密度信息卡片做封面 */
+        .hero-card {
+            background: linear-gradient(145deg, #ebf6f5 0%, #d9f0ec 100%);
+            border-radius: 2rem;
+            padding: 2.4rem 2rem 2rem;
+            margin-bottom: 2.8rem;
+            box-shadow: 0 8px 24px rgba(34, 139, 120, 0.08);
+            border: 1px solid rgba(88, 175, 155, 0.15);
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: #217a6b;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            padding: 0.3rem 0.9rem;
+            border-radius: 40px;
+            width: fit-content;
+            margin-bottom: 0.4rem;
+            background: #2a9d8f;
+        }
+
+        .hero-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: #0d2b28;
+        }
+
+        .hero-title span {
+            color: #217a6b;
+            border-bottom: 3px solid #48b0a0;
+            padding-bottom: 2px;
+        }
+
+        .hero-sub {
+            font-size: 1rem;
+            color: #2e4a47;
+            max-width: 70%;
+            margin-top: 0.2rem;
+        }
+
+        @media (max-width: 600px) {
+            .hero-card {
+                padding: 1.8rem 1.2rem;
+            }
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            .hero-sub {
+                max-width: 100%;
+            }
+        }
+
+        /* 网格卡片系统 — 信息卡片密集 */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 2.2rem 0 2.8rem;
+        }
+
+        @media (max-width: 820px) {
+            .grid-cards {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .grid-cards {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 1.4rem;
+            padding: 1.6rem 1.4rem;
+            box-shadow: 0 4px 12px rgba(0, 40, 30, 0.04);
+            transition: transform 0.1s ease, box-shadow 0.2s ease;
+            border: 1px solid #e6f0ed;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(42, 157, 143, 0.10);
+            border-color: #b5dbd3;
+        }
+
+        .card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.1rem;
+            line-height: 1;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 650;
+            letter-spacing: -0.02em;
+            color: #153631;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: #2d4742;
+            line-height: 1.55;
+            margin-top: 0.2rem;
+        }
+
+        .card .meta-tag {
+            font-size: 0.7rem;
+            background: #e5f3ef;
+            color: #1d6b5e;
+            padding: 0.1rem 0.7rem;
+            border-radius: 40px;
+            width: fit-content;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+
+        /* 介绍+自然链接段落 */
+        .info-block {
+            background: #ffffffd6;
+            backdrop-filter: blur(4px);
+            padding: 2rem 2rem 1.8rem;
+            border-radius: 2rem;
+            margin: 2rem 0 2.4rem;
+            border: 1px solid #cde3dd;
+            box-shadow: 0 2px 12px rgba(30, 80, 70, 0.03);
+        }
+
+        .info-block p {
+            margin-bottom: 1rem;
+            font-size: 0.98rem;
+        }
+
+        .info-block a {
+            color: #1d7d6b;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px solid #6cc2b0;
+            transition: border-color 0.15s;
+        }
+
+        .info-block a:hover {
+            border-bottom: 2px solid #248f7a;
+        }
+
+        .faq-mini {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem 2rem;
+            margin: 2.2rem 0 1.2rem;
+        }
+
+        @media (max-width: 520px) {
+            .faq-mini {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+
+        .faq-item {
+            padding: 0.8rem 0 0.2rem;
+            border-top: 1px solid #ddede7;
+        }
+
+        .faq-q {
+            font-weight: 650;
+            font-size: 0.95rem;
+            color: #123d36;
+            margin-bottom: 0.2rem;
+        }
+
+        .faq-a {
+            font-size: 0.86rem;
+            color: #385f57;
+            line-height: 1.5;
+        }
+
+        .footer-note {
+            margin-top: 2.6rem;
+            font-size: 0.8rem;
+            color: #597b73;
+            border-top: 1px solid #c9dfd7;
+            padding-top: 1.5rem;
+            text-align: center;
+            letter-spacing: 0.2px;
+        }
+
+        .footer-note span {
+            background: #dff0eb;
+            padding: 0.1rem 0.6rem;
+            border-radius: 30px;
+        }
+
+        .highlight-pill {
+            background: #e2f4ef;
+            color: #0f4e42;
+            padding: 0.1rem 0.7rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- 主视觉卡片 -->
+    <div class="hero-card">
+        <div class="hero-tag">信息索引 · 聚合</div>
+        <div class="hero-title">
+            整理、归位、<span>雷速</span>式资料结构
+        </div>
+        <div class="hero-sub">
+            以卡片网格作为信息容器，快速定位与内容拆解 —— 面向需要高效梳理资料的个人与团队。
+        </div>
+    </div>
+
+    <!-- 用途卡片 + 适合人群 (三列) -->
+    <div class="grid-cards">
+        <div class="card">
+            <div class="card-icon">📂</div>
+            <h3>资料归档</h3>
+            <p>支持多级标签与快速筛选，将零散文献、笔记、链接转化为结构化簇群。适合知识库初期搭建。</p>
+            <span class="meta-tag">索引</span>
+        </div>
+        <div class="card">
+            <div class="card-icon">🧑‍💼</div>
+            <h3>个人知识管理</h3>
+            <p>自由职业者、研究者、写作者常用。通过卡片单元整理项目素材与灵感碎片，降低重复查找成本。</p>
+            <span class="meta-tag">人群·个体</span>
+        </div>
+        <div class="card">
+            <div class="card-icon">🔖</div>
+            <h3>资源清单</h3>
+            <p>工具链、书单、行业报告、参考案例——以清单卡片维持信息秩序。清单支持交叉引用。</p>
+            <span class="meta-tag">场景</span>
+        </div>
+        <div class="card">
+            <div class="card-icon">🧩</div>
+            <h3>团队协作底稿</h3>
+            <p>小团队内部使用，统一资料入口与版本对照。减少文件传输中的版本混乱。</p>
+            <span class="meta-tag">适合·小组</span>
+        </div>
+        <div class="card">
+            <div class="card-icon">📇</div>
+            <h3>快速检索</h3>
+            <p>配合摘要与关键词，在卡片网格内直接定位目标内容，无需逐层翻找。</p>
+            <span class="meta-tag">效率</span>
+        </div>
+        <div class="card">
+            <div class="card-icon">🧭</div>
+            <h3>信息导航</h3>
+            <p>为专题调研或学习路线提供起始页，卡片作为内容锚点，保持整体视野。</p>
+            <span class="meta-tag">规划</span>
+        </div>
+    </div>
+
+    <!-- 自然链接段落 + 介绍 -->
+    <div class="info-block">
+        <p>
+            资料整理的核心不在于收藏，而在于后期能够被快速调取与理解。<strong>雷速</strong> 为这种需求提供了索引式的承载界面——通过卡片网格对信息块进行分区，使每一部分内容都获得相对独立的位置。你可以将文章中提炼的摘要、项目调研的关键结论、或长期积累的术语表，直接放入对应卡片。当需要回顾时，网格结构减少了线性翻阅的负担，更适合扫描式阅读。
+        </p>
+        <p>
+            如果你经常处理跨领域的参考资料，或希望为团队建立一份可演进的资料索引，<a href="https://pc-main-leisu.com">雷速</a> 的卡片体系可以作为基础框架。它不预设内容类型，而是通过一致的网格单元让不同来源的信息并置，便于对比与重组。从个人研究看板到小型知识库雏形，这种组织方式保留了调整的灵活性。
+        </p>
+    </div>
+
+    <!-- FAQ 摘要 四条目 -->
+    <div class="faq-mini">
+        <div class="faq-item">
+            <div class="faq-q">❔ 卡片之间如何关联？</div>
+            <div class="faq-a">可通过标签、索引编号或双向链接建立跨卡片引用，具体取决于你使用的整理工具。雷速提供基础的归类结构，关联逻辑由使用者定义。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">❔ 适合收纳哪些内容？</div>
+            <div class="faq-a">短文摘录、清单、数据表格、流程说明、术语定义等。字符较长的资料建议先提炼卡片摘要，再附全文链接。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">❔ 移动端查看体验如何？</div>
+            <div class="faq-a">网格自动适配单列或双列，卡片间距与字体大小跟随屏幕调整。核心操作以浏览为主，轻量编辑亦可。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">❔ 信息密度会不会过高？</div>
+            <div class="faq-a">卡片本身作为视觉分割，每张只承载一组信息。通过图标、标签与短句组合，降低密集感。</div>
+        </div>
+    </div>
+
+    <!-- 底部 -->
+    <div class="footer-note">
+        <span>资料卡片 · 信息索引</span> &nbsp; 面向整理与查阅 &nbsp;·&nbsp; 基于 <a href="https://pc-main-leisu.com" style="color:#1d7d6b; font-weight:500; text-decoration: none; border-bottom:1px solid #7fc1b2;">雷速</a> 的结构思路
+    </div>
+</div>
+</body>
+</html>
